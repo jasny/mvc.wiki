@@ -3,11 +3,12 @@
 
 use Jasny\Router\CallbackRoutes;
 use Jasny\Http\ServerRequest;
+use Jasny\MVC\View;
 
 $app = new App();
 $request = $app->request;
 
-$app->view->setPath('templates');
+$app->useView(new View\Twig({'path' => 'templates'}));
 $app->view->getEnvironment()->addGlobal('foo', 'bar');
 
 $routing = new MicroRouting();
