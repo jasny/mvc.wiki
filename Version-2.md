@@ -1,9 +1,10 @@
 ```php
 <?php
 
+use Jasny\App;
 use Jasny\Router\CallbackRoutes;
 use Jasny\Http\ServerRequest;
-use Jasny\MVC\View;
+use Jasny\App\View;
 
 $app = new App();
 $request = $app->request;
