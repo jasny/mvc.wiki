@@ -56,8 +56,7 @@ $app->run();
 
 ## API
 
-```
-
+```php
 $db = DB::getMappers();
 
 $request = new ServerRequest();
