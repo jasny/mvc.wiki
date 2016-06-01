@@ -53,3 +53,56 @@ $app->router->setRoutes($routing);
 
 $app->run();
 ```
+
+## API
+
+```
+
+$db = DB::getMappers();
+
+$request = new ServerRequest();
+$router = new Router($request, new MicroRoutes());
+
+$router->getRoutes()->get('/users/:id', function ($id) use ($db) {
+    $user = $db->users->fetch($id);
+    
+    if (!$user) {
+        return Response::notFound("User not found");
+    }
+    
+    return Response::success($user, 'application/json');
+});
+
+$router->getRoutes()->post('/users/', function () use ($db, $request) {
+    $user = $db->users->create();
+    
+    $values = $request->getParsedBody();
+    $user->setValues($values);
+    
+    $validation = $user->validate();
+    if ($validation->hasFailed()) {
+        return Response::badRequest($validation);
+    }
+    
+    return Response::created("/users/{$user->id}", $user, 'application/json');
+});
+
+
+$router->getRoutes()->post('/user/:id', function ($id) use ($db, $request) {
+    $user = $db->users->fetch($id);
+    
+    if (!$user) {
+        return Response::notFound("User not found");
+    }
+    
+    $values = $request->getParsedBody();
+    $user->setValues($values);
+    
+    $validation = $user->validate();
+    if ($validation->hasFailed()) {
+        return Response::badRequest($validation->getErrors(), 'application/json');
+    }
+    
+    return Response::success($user, 'application/json');
+});
+```
